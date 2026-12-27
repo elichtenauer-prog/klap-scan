@@ -14,20 +14,20 @@
 
   /* ---------- lignes lues -> texte mis en forme ---------- */
   const med = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 0; };
-  function toMarkdown(data, W) {
+  function toMarkdown(data, W, book) {
     const L = []; for (const b of data.blocks || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) { const w = (l.words || []).filter(z => z.text.trim() && !/^[|[\]{}_~`'"‘’“”.,:;°*«»=-]$/.test(z.text.trim()) && !(z.confidence < 25 && z.text.trim().length < 3)); if (w.length && !(w.every(z => z.confidence < 55) && w.map(z => z.text).join('').replace(/[^\p{L}\p{N}]/gu, '').length < 7) && /[\p{L}\p{N}]/u.test(w.map(z => z.text).join(''))) L.push(w.map(z => ({ t: z.text.trim(), c: z.confidence, x0: z.bbox.x0, x1: z.bbox.x1, y0: z.bbox.y0, y1: z.bbox.y1 }))); }
     let words = L.flat(); if (!words.length) return ''; const H = med(words.filter(w => w.t.length > 2).map(w => w.y1 - w.y0)) || 20;
     // même hauteur = même ligne, même si le moteur l'a coupée en plusieurs blocs
     const rows = []; for (const l of L) { const y = med(l.map(w => (w.y0 + w.y1) / 2)), h = med(l.map(w => w.y1 - w.y0)); const r = rows.find(z => Math.abs(z.y - y) < Math.min(z.h, h) * .45 && !z.w.some(a => l.some(b => a.x0 < b.x1 - 2 && b.x0 < a.x1 - 2))); if (r) r.w.push(...l); else rows.push({ y, h, w: [...l] }); }
     rows.sort((a, b) => a.y - b.y); const L0 = Math.min(...words.map(w => w.x0)), R0 = Math.max(...words.map(w => w.x1)), span = R0 - L0;
     const say = w => { const t = w.t.replace(/([\\*|])/g, '\\$1').replace(/==/g, ''); return w.c < 62 && /[\p{L}\p{N}]/u.test(t) ? '==' + t + '==' : t; }, join = ws => ws.map(say).join(' ').replace(/== ==/g, ' ');
-    for (const r of rows) { r.w.sort((a, b) => a.x0 - b.x0); r.x0 = r.w[0].x0; r.x1 = r.w[r.w.length - 1].x1; r.cap = med(r.w.map(w => w.y1 - w.y0)); r.top = Math.min(...r.w.map(w => w.y0)); r.bot = Math.max(...r.w.map(w => w.y1)); r.cells = [[r.w[0]]]; for (let i = 1; i < r.w.length; i++) { if (r.w[i].x0 - r.w[i - 1].x1 > H * 1.35) r.cells.push([r.w[i]]); else r.cells[r.cells.length - 1].push(r.w[i]); } }
+    for (const r of rows) { r.w.sort((a, b) => a.x0 - b.x0); r.x0 = r.w[0].x0; r.x1 = r.w[r.w.length - 1].x1; r.cap = med(r.w.map(w => w.y1 - w.y0)); r.top = Math.min(...r.w.map(w => w.y0)); r.bot = Math.max(...r.w.map(w => w.y1)); r.cells = [[r.w[0]]]; for (let i = 1; i < r.w.length; i++) { if (r.w[i].x0 - r.w[i - 1].x1 > H * (book ? 3 : 1.35)) r.cells.push([r.w[i]]); else r.cells[r.cells.length - 1].push(r.w[i]); } }
     const out = []; let para = null; const flush = () => { if (para) { out.push(para.al + para.t.replace(/^(\s*)([#>])/, '$1\\$2')); para = null; } };
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i];
       if (r.cells.length > 1) { // tableau : au moins deux rangées d'affilée avec des colonnes qui tombent en face
         let j = i, two = 0; while (j < rows.length && (rows[j].cells.length > 1 || (two && rows[j + 1] && rows[j + 1].cells.length > 1 && rows[j].x1 - rows[j].x0 < span * .5)) && (j === i || rows[j].top - rows[j - 1].bot < H * 3)) { if (rows[j].cells.length > 1) two++; j++; }
-        if (two > 1) {
+        if (two > (book ? 2 : 1)) {
           const best = rows.slice(i, j).reduce((a, b) => b.cells.length > a.cells.length ? b : a), cols = best.cells.map(c => [c[0].x0, c[c.length - 1].x1]);
           for (const q of rows.slice(i, j)) for (const c of q.cells) { const a = c[0].x0, b = c[c.length - 1].x1, hit = cols.filter(k => a < k[1] && b > k[0]); if (hit.length === 1) { hit[0][0] = Math.min(hit[0][0], a); hit[0][1] = Math.max(hit[0][1], b); } }
           const tb = rows.slice(i, j).map(q => { const o = cols.map(() => []); for (const c of q.cells) { const a = c[0].x0, b = c[c.length - 1].x1, m = cols.map(k => Math.min(b, k[1]) - Math.max(a, k[0])); o[m.indexOf(Math.max(...m))].push(join(c)); } return o.map(z => z.join(' ')); });
@@ -63,7 +63,7 @@
       if (!o.fresh && sure < 6) { // peu lisible : la page est peut-être couchée
         let best = [Math.max(6, sure * 2), 0]; for (const deg of [90, 270, 180]) { const q = (await w.recognize(await small(im, deg), {}, { blocks: true })).data, n = (q.blocks || []).flatMap(b => b.paragraphs.flatMap(p => p.lines.flatMap(l => l.words))).filter(z => z.confidence > 70 && /\p{L}{4}/u.test(z.text)).length; stop(); if (n > best[0]) best = [n, deg]; } if (best[1]) return { rot: best[1] };
       }
-      const md = toMarkdown(r, size[0]); if (!/[\p{L}\p{N}]{2}/u.test(md) || (r.confidence < 30 && sure < 2)) return { text: '[page vide]' }; return { text: md };
+      const md = toMarkdown(r, size[0], o.book); if (!/[\p{L}\p{N}]{2}/u.test(md) || (r.confidence < 30 && sure < 2)) return { text: '[page vide]' }; return { text: md };
     } finally { tell = null; }
   };
 

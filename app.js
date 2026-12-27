@@ -7,16 +7,16 @@
     scan: '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 9h8M8 12h8M8 15h5"/>',
     img: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m4 16 4.5-4.5 4 4 2.5-2.5 5 4.5"/><circle cx="15.5" cy="9" r="1.4"/>', video: '<rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="m15.5 10.8 5.5-3v8.4l-5.5-3"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', sel: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/>',
     find: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>', back: '<path d="M14.5 5 8 12l6.500 7"/>', star: '<path d="m12 4 2.400 5 5.600.7-4.100 3.800 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.700l5.600-.7z"/>', more: '<circle cx="5.500" cy="12" r="1.200" fill="currentColor"/><circle cx="12" cy="12" r="1.200" fill="currentColor"/><circle cx="18.500" cy="12" r="1.200" fill="currentColor"/>', ok: '<path d="m5 12.500 4.500 4.500L19 7.500"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', plus: '<path d="M12 5v14M5 12h14"/>', warn: '<path d="M12 7v6.500M12 17v.2"/>',
-    word: '<path d="M14 3.500H7A1.500 1.500 0 0 0 5.500 5v14A1.500 1.500 0 0 0 7 20.500h10a1.500 1.500 0 0 0 1.500-1.500V8z"/><path d="M14 3.500V8h4.500M8.500 12l1.300 5 1.700-4.500 1.700 4.500 1.300-5"/>', drive: '<path d="M8.700 4h6.600l5.700 10-3.200 6H6.200L3 14z"/><path d="M8.700 4 15 14.500M15.300 4 6.200 20M3 14h18"/>', share: '<path d="M12 15V4M8 7.500 12 3.500l4 4"/><path d="M6.500 11H5v9h14v-9h-1.500"/>', del: '<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12.500h9.400L17.500 7M10 11v5M14 11v5"/>', edit: '<path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/>', crop: '<path d="M7 2.500V17h14.500M2.500 7H17v14.500"/>', rl: '<path d="M5 9h9a5 5 0 0 1 0 10H8"/><path d="M8.500 5 4.500 9l4 4"/>', rr: '<path d="M19 9h-9a5 5 0 0 0 0 10h6"/><path d="m15.500 5 4 4-4 4"/>', lang: '<path d="M4 6h9M8.500 4v2M11 6c-.7 4-3.200 7-7 9M6 9.500c1.200 2.500 3.200 4 6 5"/><path d="m12.500 20 4-9.500 4 9.500M14 17h5"/>', sum: '<path d="M5 6h14M5 10.500h14M5 15h8M5 19.500h5"/>', fix: '<path d="m4 15 3.500-9L11 15M5.200 12h4.600"/><path d="m12.500 16.500 3 3L21 13"/>', ask: '<path d="M4 5h16v11h-8l-4.500 4v-4H4z"/>', redo: '<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4.200h-4.200"/>', left: '<path d="M14.500 5 8 12l6.500 7"/>', right: '<path d="M9.500 5 16 12l-6.500 7"/>', sign: '<path d="M3.500 17.500c4-9 7.500-11.500 7.500-7.500s-4 8-4 5.500 5-4.500 6-3-1 4 1.500 3.500 2.500-2 6-2M4 21h16"/>', cut: '<circle cx="6.500" cy="7" r="2.500"/><circle cx="6.500" cy="17" r="2.500"/><path d="M8.700 8.300 20 17M8.700 15.700 20 7"/>', cal: '<rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>', copy: '<rect x="8.500" y="8.500" width="11" height="11.500" rx="2"/><path d="M15.500 8.500V6a2 2 0 0 0-2-2H6.500a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2"/>', join: '<path d="M8 4v5a4 4 0 0 0 4 4 4 4 0 0 0 4-4V4M12 13v7M8.500 17l3.500 3.500 3.500-3.500"/>', eye: '<path d="M2.500 12S6 5.800 12 5.800 21.500 12 21.500 12 18 18.200 12 18.200 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>', auto: '<path d="M12 3.500v4M12 16.500v4M3.500 12h4M16.500 12h4M6 6l2.500 2.500M15.500 15.500 18 18M18 6l-2.500 2.500M8.500 15.500 6 18"/>', link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4.200 4.200 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4.200 4.200 0 0 0 6 6l1-1"/>', table: '<rect x="4" y="5" width="16" height="14" rx="1.500"/><path d="M4 10h16M4 14.500h16M10 5v14"/>', cam: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/>', back2: '<path d="M4 12h12M9 7l-5 5 5 5M20 5v14"/>'
+    word: '<path d="M14 3.500H7A1.500 1.500 0 0 0 5.500 5v14A1.500 1.500 0 0 0 7 20.500h10a1.500 1.500 0 0 0 1.500-1.500V8z"/><path d="M14 3.500V8h4.500M8.500 12l1.300 5 1.700-4.500 1.700 4.500 1.300-5"/>', drive: '<path d="M8.700 4h6.600l5.700 10-3.200 6H6.200L3 14z"/><path d="M8.700 4 15 14.500M15.300 4 6.200 20M3 14h18"/>', share: '<path d="M12 15V4M8 7.500 12 3.500l4 4"/><path d="M6.500 11H5v9h14v-9h-1.500"/>', del: '<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12.500h9.400L17.500 7M10 11v5M14 11v5"/>', edit: '<path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/>', crop: '<path d="M7 2.500V17h14.500M2.500 7H17v14.500"/>', rl: '<path d="M5 9h9a5 5 0 0 1 0 10H8"/><path d="M8.500 5 4.500 9l4 4"/>', rr: '<path d="M19 9h-9a5 5 0 0 0 0 10h6"/><path d="m15.500 5 4 4-4 4"/>', lang: '<path d="M4 6h9M8.500 4v2M11 6c-.7 4-3.200 7-7 9M6 9.500c1.200 2.500 3.200 4 6 5"/><path d="m12.500 20 4-9.500 4 9.500M14 17h5"/>', sum: '<path d="M5 6h14M5 10.500h14M5 15h8M5 19.500h5"/>', fix: '<path d="m4 15 3.500-9L11 15M5.200 12h4.600"/><path d="m12.500 16.500 3 3L21 13"/>', ask: '<path d="M4 5h16v11h-8l-4.500 4v-4H4z"/>', redo: '<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4.200h-4.200"/>', left: '<path d="M14.500 5 8 12l6.500 7"/>', right: '<path d="M9.500 5 16 12l-6.500 7"/>', sign: '<path d="M3.500 17.500c4-9 7.500-11.500 7.500-7.500s-4 8-4 5.500 5-4.500 6-3-1 4 1.500 3.500 2.500-2 6-2M4 21h16"/>', cut: '<circle cx="6.500" cy="7" r="2.500"/><circle cx="6.500" cy="17" r="2.500"/><path d="M8.700 8.300 20 17M8.700 15.700 20 7"/>', cal: '<rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>', copy: '<rect x="8.500" y="8.500" width="11" height="11.500" rx="2"/><path d="M15.500 8.500V6a2 2 0 0 0-2-2H6.500a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2"/>', join: '<path d="M8 4v5a4 4 0 0 0 4 4 4 4 0 0 0 4-4V4M12 13v7M8.500 17l3.500 3.500 3.500-3.500"/>', eye: '<path d="M2.500 12S6 5.800 12 5.800 21.500 12 21.500 12 18 18.200 12 18.200 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>', auto: '<path d="M12 3.500v4M12 16.500v4M3.500 12h4M16.500 12h4M6 6l2.500 2.500M15.500 15.500 18 18M18 6l-2.500 2.500M8.500 15.500 6 18"/>', link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4.200 4.200 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4.200 4.200 0 0 0 6 6l1-1"/>', table: '<rect x="4" y="5" width="16" height="14" rx="1.500"/><path d="M4 10h16M4 14.500h16M10 5v14"/>', book: '<path d="M12 6.500C10 5 7 4.700 3.500 5v13c3.500-.3 6.500 0 8.500 1.500 2-1.500 5-1.800 8.500-1.500V5C17 4.700 14 5 12 6.500zM12 6.500v13"/>', son: '<path d="M4.500 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path d="M16 9a4.200 4.200 0 0 1 0 6M18.500 6.500a7.800 7.800 0 0 1 0 11"/>', mute: '<path d="M4.500 9.500v5h3.500l4.500 4v-13l-4.500 4zM16.500 9.500l5 5M21.500 9.500l-5 5"/>', lamp: '<path d="M13.500 3 6 13.500h5.500L10.500 21 18 10.500h-5.500z"/>', cam: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/>', back2: '<path d="M4 12h12M9 7l-5 5 5 5M20 5v14"/>'
   };
   const icon = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = P[n]; return s; };
   function h(tag, a, ...k) { const e = document.createElement(tag); for (const [n, v] of Object.entries(a || {})) { if (v == null || v === false) continue; if (n === 'on') for (const [t, f] of Object.entries(v)) e.addEventListener(t, f); else if (n === 'i') e.append(icon(v)); else if (n === 'cls') e.className = v; else if (n in e && n !== 'list' && typeof v !== 'string') e[n] = v; else e.setAttribute(n, v === true ? '' : v); } for (const c of k.flat()) if (c != null && c !== false) e.append(c); return e; }
   const btn = (label, i, fn, cls, a) => h('button', Object.assign({ type: 'button', i, cls, on: { click: fn } }, a), label);
 
-  const DEF = { autoRead: true, autoDrive: true, fmt: ['docx', 'pdf'], byType: false, precise: false, filter: 'net', dateName: true, font: 'Calibri', size: 11, scans: 'non', marks: true, breaks: true, numbers: false, trLang: 'français', folder: null, autoAll: true, autoTr: true, me: '', sig: null, langs: ['fra', 'deu', 'eng'] }; if (LOCAL) Object.assign(DEF, { autoDrive: false, autoAll: false, autoTr: false });
+  const DEF = { autoRead: true, autoDrive: true, fmt: ['docx', 'pdf'], byType: false, precise: false, filter: 'net', dateName: true, font: 'Calibri', size: 11, scans: 'non', marks: true, breaks: true, numbers: false, trLang: 'français', folder: null, autoAll: true, autoTr: true, me: '', sig: null, sound: true, liveMode: 'livre', langs: ['fra', 'deu', 'eng'] }; if (LOCAL) Object.assign(DEF, { autoDrive: false, autoAll: false, autoTr: false });
   const S = k => Store.settings[k] === undefined ? DEF[k] : Store.settings[k];
   const setS = (k, v) => { Store.settings[k] = v; Store.saveSettings(); };
-  const MAXP = 40;
+  const MAXP = LOCAL ? 600 : 40;
   let doc = null, tab = 'text', version = 'md', compare = matchMedia('(min-width:1000px)').matches, sel = null, fType = '', liveOff = false; const wide = matchMedia('(min-width:700px)').matches;
 
   /* ---------- petits outils ---------- */
@@ -47,10 +47,14 @@
   const pick = (title, opts, val, fn, multi) => { const g = h('div', { cls: 'grp' }, title ? h('b', null, title) : null), o = h('div', { cls: 'opts', role: multi ? 'group' : 'radiogroup', 'aria-label': title }); for (const [v, l] of opts) { const isOn = () => multi ? val.includes(v) : val === v, c = btn(l, null, () => { if (multi) val = val.includes(v) ? val.filter(z => z !== v) : val.concat(v); else val = v; fn(val); [...o.children].forEach((e, i) => { const y = multi ? val.includes(opts[i][0]) : val === opts[i][0]; e.setAttribute(multi ? 'aria-pressed' : 'aria-checked', y); }); }, 'chip', multi ? { 'aria-pressed': String(isOn()) } : { role: 'radio', 'aria-checked': String(isOn()) }); o.append(c); } g.append(o); return g; };
 
   /* ---------- moteur image ---------- */
+  function eyeWorker() { // moteur à part pour la caméra : la photo précédente se traite sans figer la détection
+    let w = null, id = 0; const q = {}; try { w = new Worker('scan-core.js'); w.onmessage = e => { const c = q[e.data.id]; delete q[e.data.id]; if (c) c(e.data.err ? null : e.data.r); }; w.onerror = () => { w = null; for (const k in q) { q[k](null); delete q[k]; } }; } catch (e) { w = null; } let here = null;
+    return { ask(op, img, arg) { if (!w) { here = here || ScanCore.watcher(); return new Promise(ok => setTimeout(() => ok(op === 'look' ? here.look(img, arg.t, arg) : (here[op](img, arg && arg.t), true)), 0)); } return new Promise(ok => { const k = ++id, m = { id: k, op, arg }; q[k] = ok; if (img) m.img = { width: img.width, height: img.height, buf: img.data.buffer }; w.postMessage(m, img ? [img.data.buffer] : []); }); }, end() { if (w) w.terminate(); for (const k in q) { q[k](null); delete q[k]; } } };
+  }
   const W = { n: 0, w: {} }; let worker;
   try { worker = new Worker('scan-core.js'); worker.onmessage = e => { const c = W.w[e.data.id]; delete W.w[e.data.id]; if (c) e.data.err ? c[1](new Error(e.data.err)) : c[0](e.data.r); }; worker.onerror = () => { worker = null; for (const k in W.w) { W.w[k][2](); delete W.w[k]; } }; } catch (e) { worker = null; }
   function core(op, img, arg) {
-    const here = () => { const r = op === 'detect' ? ScanCore.detect(img, arg && arg.fast) : ScanCore.process(img, arg); if (op === 'detect' && !(arg && arg.fast)) r.sharp = ScanCore.sharpness(img); return op === 'detect' ? r : { width: r.width, height: r.height, buf: r.data.buffer }; };
+    const here = () => { if (op === 'spread') return ScanCore.spread(img); const r = op === 'detect' ? ScanCore.detect(img, arg && arg.fast) : ScanCore.process(img, arg); if (op === 'detect' && !(arg && arg.fast)) r.sharp = ScanCore.sharpness(img); return op === 'detect' ? r : { width: r.width, height: r.height, buf: r.data.buffer }; };
     if (!worker) return new Promise(ok => setTimeout(() => ok(here()), 0));
     return new Promise((ok, ko) => { const id = ++W.n, buf = img.data.buffer.slice(0); W.w[id] = [ok, ko, () => ok(here())]; worker.postMessage({ id, op, arg, img: { width: img.width, height: img.height, buf } }, [buf]); });
   }
@@ -70,11 +74,11 @@
   /* ---------- ajout de pages ---------- */
   const newDoc = () => ({ id: uid(), v: 1, title: '', type: '', date: null, lang: '', fav: false, created: Date.now(), updated: Date.now(), deleted: 0, thumb: '', pages: [], fields: [], summary: '', drive: null });
   async function addCanvas(d, c, o) { // crée une page depuis un canvas
-    const g = c.getContext('2d', { willReadFrequently: true }), px = g.getImageData(0, 0, c.width, c.height), p = { id: uid(), w: c.width, h: c.height, quad: [[0, 0], [1, 0], [1, 1], [0, 1]], rot: 0, filter: S('filter'), lum: 0, con: 0, md: '', st: 'new', tr: null };
-    const blob = await toBlob(c, .88); c.width = 0;
-    if (!o.flat) { const r = o.quad ? { quad: o.quad, conf: 1, found: true, sharp: 999 } : await core('detect', px); const mx = r.quad.reduce((a, z) => a + z[0], 0) / 4, my = r.quad.reduce((a, z) => a + z[1], 0) / 4; p.quad = r.found ? r.quad.map(z => [z[0] + (mx - z[0]) * .007, z[1] + (my - z[1]) * .007]) : r.quad; p.conf = +r.conf.toFixed(2); p.chk = !r.found || r.conf < .72 ? 1 : 0; p.blur = r.sharp < 14 ? 1 : 0; }
+    const g = c.getContext('2d', { willReadFrequently: true }), px = g.getImageData(0, 0, c.width, c.height), p = { id: uid(), w: c.width, h: c.height, quad: [[0, 0], [1, 0], [1, 1], [0, 1]], rot: 0, filter: S('filter'), lum: 0, con: 0, md: '', st: 'new', tr: null }; if (o.book) p.bk = 1;
+    const blob = await toBlob(c, o.book ? .84 : .88); c.width = 0;
+    if (!o.flat) { const r = o.quad ? { quad: o.quad, conf: 1, found: true, sharp: 999 } : await core('detect', px); const mx = r.quad.reduce((a, z) => a + z[0], 0) / 4, my = r.quad.reduce((a, z) => a + z[1], 0) / 4; if (o.book) { if (!o.quad && !r.found) r.quad = [[0, 0], [1, 0], [1, 1], [0, 1]]; if (o.sharp != null) r.sharp = o.sharp; } p.quad = r.found ? r.quad.map(z => [z[0] + (mx - z[0]) * .007, z[1] + (my - z[1]) * .007]) : r.quad; p.conf = +r.conf.toFixed(2); p.chk = !o.book && (!r.found || r.conf < .72) ? 1 : 0; p.blur = r.sharp < 14 ? 1 : 0; }
     if (o.at != null) { const old = d.pages[o.at]; d.pages[o.at] = p; if (old) Store.dropPage(old); } else d.pages.push(p);
-    Store.blobs.set(p.id, blob); const up = Store.putBlob(p, blob).then(ok => { Store.save(d); return ok; }); p._upload = up; return p;
+    Store.blobs.set(p.id, blob); const up = Store.putBlob(p, blob).then(ok => { if (!o.book) Store.save(d); return ok; }); p._upload = up; return p;
   }
   let adding = 0;
   async function addFiles(files, d, o) {
@@ -99,17 +103,20 @@
   }
   function retake(d, p) { target = { d, at: d.pages.indexOf(p) }; shoot(); }
   let target = null; // {d, at} : où vont les prochaines photos
-  const shoot = () => { if (!touch && !liveOff) return openLive(); $('fCam').click(); };
+  const shoot = () => { if (!touch && !liveOff) return openLive('feuille'); $('fCam').click(); };
   $('fCam').onchange = $('fImp').onchange = e => { const f = [...e.target.files], t = target || {}; e.target.value = ''; target = null; addFiles(f, t.d, { at: t.at }); };
   addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); $('drop').hidden = false; } }); addEventListener('dragleave', e => { if (!e.relatedTarget) $('drop').hidden = true; });
   addEventListener('drop', e => { e.preventDefault(); $('drop').hidden = true; if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files, doc); });
   addEventListener('paste', e => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].filter(z => /^image\/|pdf$/.test(z.type)); if (f.length) { e.preventDefault(); addFiles(f, doc); } });
 
+  let lock = null; async function awake() { const need = !!cam || Q.length > 1; if (!('wakeLock' in navigator)) return; if (need && !lock && !document.hidden) { lock = navigator.wakeLock.request('screen').catch(() => null); const l = await lock; if (l) l.addEventListener('release', () => { lock = null; }); else lock = null; } else if (!need && lock) { const l = await lock; lock = null; if (l) l.release().catch(() => {}); } }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) awake(); });
+
   /* ---------- file de lecture ---------- */
   const Q = []; let running = 0; const ctl = new Map();
   const owner = p => { if (doc && doc.pages.includes(p)) return doc; for (const d of Store.docs.values()) if (d.pages && d.pages.includes(p)) return d; return null; };
   function queue(d, p, o) { if (p.st === 'run') { p._again = o || {}; const c = ctl.get(p.id); if (c) c.abort(); return; } if (p.st === 'wait') return; p.st = 'wait'; p.err = ''; p.hold = 0; Q.push([p, o || {}]); pump(); refreshPage(d, p); }
-  function pump() { while (running < (LOCAL ? 1 : 2) && Q.length) { const [p, o] = Q.shift(); if (!owner(p)) { p.st = 'new'; continue; } running++; readPage(p, o).finally(() => { running--; pump(); wake(); }); } }
+  function pump() { awake(); if (cam && cam.mode === 'livre') return; while (running < (LOCAL ? 1 : 2) && Q.length) { const [p, o] = Q.shift(); if (!owner(p)) { p.st = 'new'; continue; } running++; readPage(p, o).finally(() => { running--; pump(); wake(); }); } }
   async function bands(p, max) { if (LOCAL) return [(await processed(p, 'gris', true)).blob]; // page entière + bandes agrandies, pour garder les petits caractères lisibles
     const im = await processed(p, p.filter === 'nb' ? 'net' : p.filter, true), lim = Math.max(1, AI.max || 1), r = im.h / im.w, n = Math.min(lim - 1, 8, Math.max(2, Math.ceil(r / (max ? .4 : .78)))), i = await loadImg(im.blob);
     const k = Math.min(1, 1500 / Math.max(im.w, im.h)), full = canvasOf(i, im.w * k, im.h * k), out = [await toBlob(full, .85)]; if (n < 2) return [im.blob];
@@ -119,7 +126,7 @@
     let d = owner(p); p.st = 'run'; p._live = ''; const c = new AbortController(); ctl.set(p.id, c); refreshPage(d, p);
     try {
       if (!(await AI.ok())) throw { code: (await caps.sample) ? 'images_unavailable' : 'absent' };
-      const opt = { langs: S('langs'), max: o.max || S('precise'), fresh: o.fresh, hint: d.hint, signal: c.signal, onText: t => { p._live = t; const e = document.querySelector(`[data-live="${p.id}"]`); if (e) { e.textContent = T.plain(t).slice(-900); } } };
+      const opt = { langs: S('langs'), max: o.max || S('precise'), fresh: o.fresh, book: p.bk, hint: d.hint, signal: c.signal, onText: t => { p._live = t; const e = document.querySelector(`[data-live="${p.id}"]`); if (e) { e.textContent = T.plain(t).slice(-900); } } };
       let r = await AI.read(await bands(p, opt.max), opt);
       if (r.rot && !o.turned) { p.rot = ((p.rot || 0) + r.rot) % 360; if (d.pages[0] === p) cover(d).catch(() => {}); drawStrip(); r = await AI.read(await bands(p, opt.max), Object.assign(opt, { fresh: true })); }
       if (r.rot) throw { code: 'empty_completion' };
@@ -137,7 +144,7 @@
   const trOld = p => !!p.md && (!p.tr || (p.tr.src && p.tr.src !== hash(p.md))), trLang = d => { const p = d.pages.find(z => z.tr); return p ? p.tr.lang : ''; }, cap = t => t ? t[0].toUpperCase() + t.slice(1) : '';
   async function trPage(g, l, on, sg) { const src = g.md, t = await AI.text('tr', src, l, on, sg, LOCAL ? owner(g).lang : ''); if (g.md === src) g.tr = { lang: l, md: t, src: hash(src) }; }
   function autoTranslate(d) { // document dans une autre langue : traduit en français sans rien demander
-    if (d._tr) return d._tr; if (!S('autoTr') || !d.lang || /fran/.test(d.lang) || (trLang(d) && trLang(d) !== 'français')) return Promise.resolve(); const l = d.pages.filter(p => p.md && !p.tr); if (!l.length) return Promise.resolve();
+    if (d._tr) return d._tr; if (d.book || !S('autoTr') || !d.lang || /fran/.test(d.lang) || (trLang(d) && trLang(d) !== 'français')) return Promise.resolve(); const l = d.pages.filter(p => p.md && !p.tr); if (!l.length) return Promise.resolve();
     const show = () => { if (doc === d && tab === 'text' && !(document.activeElement.closest && document.activeElement.closest('.paper'))) drawBody(); if (doc === d) drawFoot(); };
     d._tr = (async () => { for (const p of l) await trPage(p, 'français'); Store.save(d); })().catch(e => { if (doc === d) toast('Traduction non terminée. ' + AI.say(e)); }).finally(() => { d._tr = null; show(); }); show(); return d._tr;
   }
@@ -145,7 +152,7 @@
   let waiters = []; const wake = () => { const w = waiters; waiters = []; w.forEach(f => f()); }; const nextChange = () => new Promise(r => { waiters.push(r); setTimeout(r, 1500); });
   function analyse(d) {
     if (d.an || !allText(d).trim()) return Promise.resolve(); if (d._an) return d._an;
-    return d._an = (async () => { const r = await AI.analyse(T.plain(allText(d))); d.an_h = hash(allText(d)); if (!d.titled && r.title) d.title = r.title; if (!d.typed) d.type = r.type; if (!d.dated) d.date = r.date; d.lang = r.lang; d.fields = r.fields; if (!d.dued) d.due = r.due; d.pay = r.pay; d.an = 1; Store.save(d); if (doc === d) { if (document.activeElement !== $('title')) $('title').value = d.title; if (tab === 'infos') drawBody(); } })().finally(() => { d._an = null; });
+    return d._an = (async () => { const r = await AI.analyse(T.plain(allText(d))); d.an_h = hash(allText(d)); if (!d.titled && r.title) d.title = r.title; if (!d.typed) d.type = r.type; if (!d.dated) d.date = r.date; d.lang = r.lang; d.fields = r.fields; if (!d.dued) d.due = r.due; d.pay = r.pay; if (d.book) { if (LOCAL && !d.titled) { const hd = (d.pages.slice(0, 2).map(p => p.md).join('\n').match(/^(?:\{[cd]\} )?#{1,2} (.{4,70})$/m) || [])[1]; d.title = hd ? T.plain(hd).trim() : 'Livre du ' + fmtDate(d.created); } d.pay = null; if (!d.dued) d.due = null; if (!d.typed) d.type = 'Autre'; } d.an = 1; Store.save(d); if (doc === d) { if (document.activeElement !== $('title')) $('title').value = d.title; if (tab === 'infos') drawBody(); } })().finally(() => { d._an = null; });
   }
 
   /* ---------- accueil ---------- */
@@ -193,15 +200,16 @@
   const drawFav = () => { $('bFav').setAttribute('aria-pressed', String(!!doc.fav)); $('bFav').querySelector('svg').style.fill = doc.fav ? 'var(--red)' : 'none'; $('bFav').style.color = doc.fav ? 'var(--red)' : ''; };
   const drawTabs = () => document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   const badge = p => p.st === 'err' ? h('span', { cls: 'bdg e' }, icon('x')) : p.chk || p.blur ? h('span', { cls: 'bdg w', title: p.blur ? 'Photo floue' : 'Bords à vérifier' }, icon('warn')) : p.st === 'ok' ? h('span', { cls: 'bdg' }, icon('ok')) : null;
-  function thumb(el, p) { mini(p).then(r => { el.style.backgroundImage = `url(${r.url})`; el.textContent = ''; }).catch(() => { el.textContent = 'Photo absente'; }); }
+  function thumb(el, p) { el._see = () => mini(p).then(r => { el.style.backgroundImage = `url(${r.url})`; el.textContent = ''; }).catch(() => { el.textContent = 'Photo absente'; }); if (thumbs.has(p.id + look(p)) || !doc || doc.pages.length < 13) el._see(); else seen.observe(el); }
+  const stripBtn = (p, i) => { const im = h('span', { cls: 'im' }); thumb(im, p); return h('button', { cls: 'pg' + (p.st === 'run' || p.st === 'wait' ? ' scan' : ''), type: 'button', 'data-s': p.id, 'aria-label': `Page ${i + 1}, recadrer`, on: { click: () => cropPage(doc, p, true) } }, im, badge(p), 'Page ' + (i + 1)); };
   function drawStrip() {
     if (!doc) return; const s = $('strip'), x = s.scrollLeft; s.textContent = '';
-    doc.pages.forEach((p, i) => { const im = h('span', { cls: 'im' }); thumb(im, p); s.append(h('button', { cls: 'pg' + (p.st === 'run' || p.st === 'wait' ? ' scan' : ''), type: 'button', 'aria-label': `Page ${i + 1}, recadrer`, on: { click: () => cropPage(doc, p, true) } }, im, badge(p), 'Page ' + (i + 1))); });
+    doc.pages.forEach((p, i) => s.append(stripBtn(p, i)));
     if (adding) s.append(h('div', { cls: 'pg scan' }, h('span', { cls: 'im' }), 'Cadrage'));
     s.append(h('button', { cls: 'pg add', type: 'button', on: { click: () => { target = { d: doc }; shoot(); } } }, h('span', { cls: 'im' }, icon('plus')), 'Ajouter')); s.scrollLeft = x;
   }
-  function refreshPage(d, p) { if (doc !== d) { drawHome(); return; } drawStrip(); drawFoot(); if (tab === 'text') { const o = document.querySelector(`.sheetpg[data-p="${p.id}"]`); if (o) { const n = pageBlock(p, d.pages.indexOf(p)); o.replaceWith(n); } else drawBody(); drawDoubt(); } }
-  function drawFoot() { if (!doc) return; const b = $('bDone'); b.textContent = ''; b.append(icon(synced(doc) ? 'ok' : 'word'), synced(doc) ? 'Enregistré' : 'Créer le Word'); b.disabled = !doc.pages.length; }
+  function refreshPage(d, p) { if (doc !== d) { if (!cam) drawHome(); return; } const o0 = $('strip').querySelector(`[data-s="${p.id}"]`); if (o0) o0.replaceWith(stripBtn(p, d.pages.indexOf(p))); else drawStrip(); drawFoot(); if (tab === 'text') { const o = document.querySelector(`.sheetpg[data-p="${p.id}"]`); if (o) { const n = pageBlock(p, d.pages.indexOf(p)); o.replaceWith(n); } else drawBody(); drawDoubt(); } }
+  function drawFoot() { if (!doc) return; const b = $('bDone'), left = doc.pages.filter(p => p.st === 'run' || p.st === 'wait').length; b.textContent = ''; b.append(icon(synced(doc) ? 'ok' : 'word'), synced(doc) ? 'Enregistré' : left && doc.pages.length > 3 ? `Word, ${doc.pages.length - left}/${doc.pages.length} lues` : 'Créer le Word'); b.disabled = !doc.pages.length; }
 
   /* onglet texte */
   function syncBody() { // ajoute les nouvelles pages sans toucher à celles en cours d'édition
@@ -309,7 +317,7 @@
   /* ---------- fichiers ---------- */
   async function make(d, kind, o) {
     flushEdit(); o = Object.assign({ font: S('font'), size: S('size'), scans: S('scans'), marks: S('marks'), breaks: S('breaks'), numbers: S('numbers'), version: 'orig', title: label(d) }, o);
-    const pages = []; for (const p of d.pages) pages.push({ md: p.md || '', tr: p.tr && p.tr.md, image: kind === 'pdf' || kind === 'jpg' || (kind === 'docx' && o.scans !== 'non') ? await processed(p) : null });
+    const big = d.pages.length > 40, pic = p => big ? turn(() => render(p, null, 1500, true)).then(r => { URL.revokeObjectURL(r.url); return r; }) : processed(p), pages = []; for (const p of d.pages) { pages.push({ md: p.md || '', tr: p.tr && p.tr.md, image: kind === 'pdf' || kind === 'jpg' || (kind === 'docx' && o.scans !== 'non') ? await pic(p) : null }); if (o.tell) o.tell(pages.length, d.pages.length); }
     const t = o.version === 'trad' ? 'tr' : 'md';
     if (kind === 'docx') return X.word(pages, o); if (kind === 'pdf') return X.pdf(pages, o);
     if (kind === 'txt') return new Blob(['\ufeff' + d.pages.map(p => T.plain((t === 'tr' && p.tr ? p.tr.md : p.md) || '')).join('\n\n')], { type: X.MIME.txt });
@@ -352,7 +360,7 @@
         const bad = d.pages.filter(p => p.st === 'err' && !p.md);
         if (bad.length) { const m = plural(bad.length, 'page') + (bad.length > 1 ? ' n’ont pas pu être lues. ' : ' n’a pas pu être lue. ') + bad[0].err; if (hidden) { if (!o.mute) toast(m, 'Voir', see); return m; } sheet('Lecture incomplète', (b, close) => b.append(h('p', null, m), btn('Réessayer', 'redo', () => { close(); finish(d, o); }, 'pri'), btn('Créer le Word sans ce texte', 'word', () => { for (const p of bad) p.st = 'empty'; close(); finish(d, o); }, 'sec'))); return m; }
         const nw = T.words(allText(d)); st('lire', 'ok', plural(nw, 'mot')); if (hidden && !nw) { const m = 'Aucun texte trouvé dans « ' + label(d) + ' ».'; if (!o.mute) toast(m, 'Voir', see); return m; }
-        st('titre', 'ok', d.title || 'Sans titre'); if (S('autoTr') && d.lang && !/fran/.test(d.lang) && d.pages.some(p => p.md && !p.tr)) { st('titre', 'run', 'Traduction en français'); await autoTranslate(d); st('titre', 'ok', (d.title || 'Sans titre') + (trLang(d) ? ', traduit en ' + trLang(d) : '')); }
+        st('titre', 'ok', d.title || 'Sans titre'); if (S('autoTr') && !d.book && d.lang && !/fran/.test(d.lang) && d.pages.some(p => p.md && !p.tr)) { st('titre', 'run', 'Traduction en français'); await autoTranslate(d); st('titre', 'ok', (d.title || 'Sans titre') + (trLang(d) ? ', traduit en ' + trLang(d) : '')); }
         st('word', 'run'); const blob = await make(d, 'docx'); st('word', 'ok', fileName(d) + '.docx, ' + kb(blob.size)); let err = null;
         if (useDrive) { st('drive', 'run'); try { const l = wanted(d).filter(k => o.force || !fresh(d, k)); await toDrive(d, l, null, t => { rows.drive.sub.textContent = t; }); st('drive', 'ok', d.drive.folder.name); } catch (e) { err = e; d._fail = 1; st('drive', 'err', Drive.say(e)); } }
         if (hidden) { if (!o.mute) toast(err ? Drive.say(err) : useDrive ? 'Enregistré sur Google Drive : ' + label(d) : 'Word prêt : ' + label(d), 'Voir', () => { see(); result(d, blob, err); }); return err ? Drive.say(err) : null; }
@@ -361,7 +369,7 @@
     }
   }
   async function resultLocal(d, blob) { // hors de Claude : feuille de partage du téléphone, ou téléchargement
-    const want = S('fmt').filter(k => k === 'docx' || k === 'pdf' || k === 'jpg'), L = want.length ? want : ['docx'], files = [];
+    const want = S('fmt').filter(k => k === 'docx' || k === 'pdf' || k === 'jpg'), long = d.pages.length > 24, L = long ? ['docx'] : want.length ? want : ['docx'], files = [];
     for (const k of L) files.push({ name: fileName(d) + '.' + EXT(d, k), blob: k === 'docx' && blob ? blob : await make(d, k) }); if (d.pages.some(p => p.tr)) files.push({ name: fileName(d) + sfx(d, 'tr') + '.docx', blob: await make(d, 'docx', { version: 'trad' }) });
     sheet('Ton document est prêt', (b, close) => {
       const th = h('span', { cls: 'th' }); if (/^data:image\/jpeg/.test(d.thumb)) th.style.backgroundImage = `url(${d.thumb})`; b.append(h('div', { style: 'display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center' }, th, h('div', null, h('b', { style: 'overflow-wrap:anywhere' }, fileName(d)), h('p', { cls: 'soft' }, files.map(f => f.name.split('.').pop().replace('docx', 'Word').replace('pdf', 'PDF').replace('zip', 'Photos').replace('jpg', 'Photo') + ' ' + kb(f.blob.size)).join(', ')))));
@@ -369,6 +377,7 @@
       const send = async l => { const r = await Save.many(l); if (r === 'saved') { d.sent = Date.now(); Store.save(d); } };
       if (Save.canShare) b.append(btn('Enregistrer dans Drive ou partager', 'share', () => send(files), 'pri'), h('p', { cls: 'soft' }, 'Choisis Drive, Fichiers, Mail ou WhatsApp dans la liste du téléphone.'), files.length > 1 ? btn('Seulement le Word', 'word', () => send(files.slice(0, 1)), 'sec') : null);
       else files.forEach((f, i) => b.append(btn('Télécharger ' + (/pdf$/.test(f.name) ? 'le PDF' : /docx$/.test(f.name) ? (i > 1 || /\)\.docx$/.test(f.name) ? 'la traduction' : 'le Word') : 'les photos'), i ? 'share' : 'word', () => send([f]), i ? 'sec' : 'pri')));
+      if (long) { let ready = null; const lab = document.createTextNode('Faire aussi le PDF des pages'), pb = btn(lab, 'img', async () => { if (ready) return send([ready]); pb.disabled = true; try { const blob = await make(d, 'pdf', { tell: (i, n) => { lab.data = `PDF : page ${i} sur ${n}`; } }); ready = { name: fileName(d) + '.pdf', blob }; lab.data = 'Enregistrer le PDF, ' + kb(blob.size); } catch (e) { lab.data = 'PDF impossible. Réessayer'; } pb.disabled = false; }, 'sec'); b.append(pb); }
       b.append(h('div', { cls: 'two' }, btn('Formats', 'word', () => exportSheet(d), 'sec'), btn('Nouveau scan', 'scan', () => { close(); goHome(); target = null; shoot(); }, 'sec')));
     });
   }
@@ -478,34 +487,82 @@
     });
   }
 
-  /* ---------- caméra en direct ---------- */
+  /* ---------- le petit son « page scannée », fabriqué ici : un froissement qui file, puis un ploc ---------- */
+  let ac = null; function wakeSound() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch (e) { ac = null; } }
+  function schloock(ctx, out, t) {
+    const n = ctx.createBuffer(1, ctx.sampleRate * .2, ctx.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = n; f.type = 'bandpass'; f.Q.value = 1.6; f.frequency.setValueAtTime(5200, t); f.frequency.exponentialRampToValueAtTime(1100, t + .15); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.55, t + .045); g.gain.exponentialRampToValueAtTime(.0001, t + .17); s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + .2);
+    const o = ctx.createOscillator(), e = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(260, t + .1); o.frequency.exponentialRampToValueAtTime(880, t + .19); e.gain.setValueAtTime(.0001, t + .1); e.gain.exponentialRampToValueAtTime(.6, t + .125); e.gain.exponentialRampToValueAtTime(.0001, t + .27); o.connect(e).connect(out); o.start(t + .1); o.stop(t + .3);
+  }
+  const ding = () => { if (!S('sound') || !ac) return; try { if (ac.state !== 'running') ac.resume(); schloock(ac, ac.destination, ac.currentTime + .01); } catch (e) {} };
+
+  /* ---------- caméra en direct : feuilles ou livre entier ---------- */
   let cam = null;
-  async function openLive() {
-    if (cam) return; const t = target || {}; target = null; let s;
+  async function openLive(mode) {
+    if (cam) return; const t = target || {}; target = null; let s; mode = t.at != null ? 'feuille' : mode || S('liveMode'); wakeSound();
     try { if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw 0; s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); }
-    catch (e) { liveOff = true; $('bLive').hidden = true; target = t; sheet('Caméra en direct indisponible', (b, close) => b.append(h('p', null, touch ? 'Elle n’est pas accessible depuis cette app. Le bouton rouge ouvre l’appareil photo de ton téléphone, avec le même cadrage automatique.' : 'Aucune caméra accessible ici. Importe une photo ou un PDF.'), btn(touch ? 'Ouvrir l’appareil photo' : 'Choisir un fichier', touch ? 'cam' : 'img', () => { close(); touch ? $('fCam').click() : $('fImp').click(); }, 'pri'))); return; }
-    const D = $('live'), v = $('vid'), ov = $('lOv'), C = cam = { d: t.d, at: t.at, n: 0, auto: true, on: true, stable: 0, last: null, cool: 0, shots: [] }; D.showModal(); v.srcObject = s; await v.play().catch(() => {}); $('lN').textContent = ''; $('lDone').textContent = 'Terminé';
-    const tr = s.getVideoTracks()[0], ca = tr.getCapabilities ? tr.getCapabilities() : {}; $('lTorch').hidden = !ca.torch; let torch = false; $('lTorch').onclick = () => { torch = !torch; tr.applyConstraints({ advanced: [{ torch }] }).catch(() => {}); $('lTorch').setAttribute('aria-pressed', String(torch)); }; $('lAuto').onclick = () => { C.auto = !C.auto; $('lAuto').setAttribute('aria-pressed', String(C.auto)); }; $('lAuto').setAttribute('aria-pressed', 'true');
-    ov.innerHTML = '<path fill="rgba(227,40,33,.16)" stroke="#E32821" stroke-width="3" stroke-linejoin="round"/>'; const path = ov.firstChild, small = document.createElement('canvas'), msg = $('lMsg');
-    const close = () => { if (!C.on) return; C.on = false; s.getTracks().forEach(z => z.stop()); v.srcObject = null; cam = null; D.close(); if (C.d && doc !== C.d) openDoc(C.d); }; $('lX').onclick = close; D.oncancel = e => { e.preventDefault(); close(); }; $('lDone').onclick = close; tr.onended = close;
-    const snap = async quad => {
-      if (C.busy || !v.videoWidth) return; C.busy = true; $('lFlash').classList.remove('go'); void $('lFlash').offsetWidth; $('lFlash').classList.add('go'); C.cool = Date.now() + 1600; C.ref = C.sig;
-      try { const k = Math.min(1, 2600 / Math.max(v.videoWidth, v.videoHeight)), c = canvasOf(v, v.videoWidth * k, v.videoHeight * k); if (!C.d) { C.d = newDoc(); Store.docs.set(C.d.id, C.d); } if (C.d.pages.length >= MAXP) { toast(`Limite de ${MAXP} pages atteinte.`); C.busy = false; return; } const d = C.d, p = await addCanvas(d, c, { at: C.at }); C.n++; $('lN').textContent = plural(C.n, 'page'); stale(d); cover(d).catch(() => {}).then(() => Store.save(d)); if (S('autoRead')) queue(d, p); if (p.blur) msg.textContent = 'Un peu flou, reprends si besoin'; if (C.at != null) { C.at = null; close(); } } catch (e) { toast(e.message); } C.busy = false;
-    }; $('lShoot').onclick = () => snap();
+    catch (e) {
+      const no = e && e.name === 'NotAllowedError'; if (!no) { liveOff = true; $('bLive').hidden = true; } target = t;
+      sheet(no ? 'La caméra est bloquée' : 'Caméra en direct indisponible', (b, close) => b.append(h('p', null, no ? 'Autorise la caméra pour cette page dans les réglages du navigateur, puis réessaie. Le mode livre en a besoin pour voir les pages tourner.' : touch ? 'Elle n’est pas accessible depuis cette app. Le bouton rouge ouvre l’appareil photo de ton téléphone, avec le même cadrage automatique.' : 'Aucune caméra accessible ici. Importe une photo ou un PDF.'), btn(touch ? 'Ouvrir l’appareil photo' : 'Choisir un fichier', touch ? 'cam' : 'img', () => { close(); touch ? $('fCam').click() : $('fImp').click(); }, 'pri'))); return;
+    }
+    const D = $('live'), v = $('vid'), ov = $('lOv'), eye = eyeWorker(), C = cam = { d: t.d, at: t.at, n: 0, mode, two: null, auto: true, on: true, pend: 0, shots: [], chain: Promise.resolve(), part: 1 }; D.showModal(); v.srcObject = s; await v.play().catch(() => {}); awake();
+    const tr = s.getVideoTracks()[0], ca = tr.getCapabilities ? tr.getCapabilities() : {}, press = (id, on) => $(id).setAttribute('aria-pressed', String(!!on)), isTwo = () => C.mode === 'livre' && (C.two == null ? v.videoWidth > v.videoHeight : C.two), msg = $('lMsg'), say = z => { if (msg.textContent !== z) msg.textContent = z; };
+    if (ca.focusMode && ca.focusMode.includes('continuous')) tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+    let torch = false; $('lTorch').hidden = !ca.torch; $('lTorch').textContent = ''; $('lTorch').append(icon('lamp')); $('lTorch').onclick = () => { torch = !torch; tr.applyConstraints({ advanced: [{ torch }] }).catch(() => {}); press('lTorch', torch); };
+    const drawSound = () => { $('lSon').textContent = ''; $('lSon').append(icon(S('sound') ? 'son' : 'mute')); press('lSon', S('sound')); $('lSon').setAttribute('aria-label', S('sound') ? 'Couper le son' : 'Remettre le son'); }; $('lSon').onclick = () => { setS('sound', !S('sound')); drawSound(); wakeSound(); ding(); }; drawSound();
+    const draw = () => { press('lDoc', C.mode === 'feuille'); press('lBook', C.mode === 'livre'); press('lAuto', C.auto); $('lTwo').parentElement.hidden = C.mode !== 'livre'; press('lOne', !isTwo()); press('lTwo', isTwo()); D.classList.toggle('two', isTwo()); $('lSeg').hidden = C.at != null; $('lN').textContent = C.n ? plural(C.n, 'page') : ''; $('lRe').hidden = !C.shots.length; };
+    $('lDoc').onclick = () => { C.mode = 'feuille'; setS('liveMode', C.mode); eye.ask('forget'); draw(); pump(); }; $('lBook').onclick = () => { C.mode = 'livre'; setS('liveMode', C.mode); eye.ask('forget'); draw(); };
+    $('lOne').onclick = () => { C.two = false; draw(); }; $('lTwo').onclick = () => { C.two = true; draw(); }; $('lAuto').onclick = () => { C.auto = !C.auto; draw(); }; v.onresize = draw;
+    ov.innerHTML = '<path fill="rgba(227,40,33,.12)" stroke="#E32821" stroke-width="3" stroke-linejoin="round"/><path id="lMid" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.500" stroke-dasharray="7 7"/>'; const path = ov.firstChild, mid = ov.lastChild; const small = document.createElement('canvas'); $('lMini').width = 0;
+    let closing = false; const close = async () => {
+      if (closing) return; closing = true; C.on = false; s.getTracks().forEach(z => z.stop()); v.srcObject = null; if (C.pend) say('Enregistrement des dernières pages...'); await C.chain.catch(() => {}); eye.end(); cam = null; D.close(); const d = C.d; awake(); if (!d || !d.pages.length) { pump(); return; }
+      if (C.mode === 'livre' && d.pages.length > 3) d.book = 1; Store.save(d); const todo = d.pages.filter(p => p.st === 'wait' || p.st === 'new');
+      if (!LOCAL && d.book && S('autoRead') && todo.length > 5) { for (const p of todo) { p.hold = 1; const k = Q.findIndex(j => j[0] === p); if (k >= 0) Q.splice(k, 1); p.st = 'new'; } if (doc !== d) openDoc(d); else { drawStrip(); drawBody(); drawFoot(); } sheet('Lire ' + plural(todo.length, 'page') + ' ?', (b, shut) => b.append(h('p', null, 'Les pages sont enregistrées. Les lire avec Claude compte dans l’utilisation de ton forfait.'), btn('Lire maintenant', 'scan', () => { shut(); for (const p of todo) if (d.pages.includes(p)) queue(d, p); }, 'pri'), btn('Plus tard', null, shut, 'sec'))); return; }
+      if (doc !== d) openDoc(d); else { drawStrip(); syncBody(); drawFoot(); } pump(); if (LOCAL && todo.length > 5) toast(`Lecture des ${todo.length} pages en cours. Laisse l’appli ouverte.`);
+    };
+    $('lX').onclick = close; D.oncancel = e => { e.preventDefault(); close(); }; $('lDone').onclick = close; tr.onended = close;
+
+    const drop = async shot => { for (const p of shot.pages) { const k = shot.d.pages.indexOf(p); if (k >= 0) shot.d.pages.splice(k, 1); const q = Q.findIndex(j => j[0] === p); if (q >= 0) Q.splice(q, 1); C.n--; await Store.dropPage(p); } };
+    async function keep(c, two, sharp, replace, shot) { // range la photo : une page, ou les deux pages du livre ouvert
+      if (replace) { const old = C.shots[C.shots.indexOf(shot) - 1]; if (old) { C.shots.splice(C.shots.indexOf(old), 1); await drop(old); } }
+      const todo = []; if (two) {
+        const w = c.width, hh = c.height, r = await core('spread', c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, hh));
+        for (const q of [r.left, r.right]) { const m = .012, x0 = Math.max(0, Math.min(...q.map(z => z[0])) - m), x1 = Math.min(1, Math.max(...q.map(z => z[0])) + m), y0 = Math.max(0, Math.min(...q.map(z => z[1])) - m), y1 = Math.min(1, Math.max(...q.map(z => z[1])) + m), n = document.createElement('canvas'); n.width = Math.round((x1 - x0) * w); n.height = Math.round((y1 - y0) * hh); n.getContext('2d', { willReadFrequently: true }).drawImage(c, -Math.round(x0 * w), -Math.round(y0 * hh)); todo.push([n, q.map(z => [(z[0] - x0) / (x1 - x0), (z[1] - y0) / (y1 - y0)])]); } c.width = 0;
+      } else todo.push([c, null]);
+      for (const [n, quad] of todo) {
+        if (C.d && C.at == null && C.d.pages.length >= MAXP) { const old = C.d; old.book = 1; Store.save(old); C.part++; C.d = null; toast(`Suite du livre dans un nouveau document, partie ${C.part}.`); }
+        if (!C.d) { C.d = newDoc(); if (C.part > 1) { C.d.title = `Livre du ${fmtDate(Date.now())}, partie ${C.part}`; C.d.titled = 1; C.d.book = 1; } Store.docs.set(C.d.id, C.d); }
+        const d = C.d, p = await addCanvas(d, n, C.mode === 'livre' ? { book: 1, quad, sharp } : { at: C.at }); shot.d = d; shot.pages.push(p); C.n++; stale(d); if (d.pages[0] === p) cover(d).catch(() => {}).then(() => Store.save(d)); else Store.save(d);
+        if (LOCAL && !(await p._upload)) { C.auto = false; toast('Plus de place sur l’appareil. Les pages déjà prises sont gardées, libère de l’espace avant de continuer.'); } if (S('autoRead')) queue(d, p); if (p.blur) shot.blur = 1;
+      }
+      draw(); if (shot.blur) { say('Un peu flou. Touche « Refaire » si besoin'); C.note = Date.now() + 1700; } if (C.at != null) { C.at = null; close(); }
+    }
+    async function snap(replace) {
+      if (C.busy || closing || !v.videoWidth) return; C.busy = true; const two = isTwo(), k = Math.min(1, (two ? 3840 : 2600) / Math.max(v.videoWidth, v.videoHeight)); let best = null, top = -1;
+      try { // trois images à la suite, on garde la plus nette
+        for (let i = 0; i < 3; i++) { if (i) await new Promise(r => setTimeout(r, 65)); const z = 800 / Math.max(v.videoWidth, v.videoHeight), a = canvasOf(v, v.videoWidth * z, v.videoHeight * z), sh = ScanCore.sharpness(a.getContext('2d').getImageData(0, 0, a.width, a.height)); if (sh > top) { top = sh; if (best) best.width = 0; best = canvasOf(v, v.videoWidth * k, v.videoHeight * k); } a.width = 0; }
+      } catch (e) { C.busy = false; eye.ask('forget'); return toast('Photo impossible. Réessaie.'); }
+      ding(); if (navigator.vibrate) navigator.vibrate(35); const n = C.n + C.pend * (two ? 2 : 1) + (replace ? 0 : two ? 2 : 1); $('lBig').textContent = ''; $('lBig').append(icon('ok'), h('b', null, two ? `Pages ${n - 1} et ${n}` : 'Page ' + n)); for (const id of ['lBig', 'lLine']) { $(id).classList.remove('go'); void $(id).offsetWidth; $(id).classList.add('go'); }
+      const ez = 520 / Math.max(v.videoWidth, v.videoHeight), em = canvasOf(best, v.videoWidth * ez, v.videoHeight * ez); eye.ask('mark', em.getContext('2d').getImageData(0, 0, em.width, em.height), { t: performance.now() }); const m = $('lMini'), mz = 120 / Math.max(best.width, best.height); m.width = best.width * mz; m.height = best.height * mz; m.getContext('2d').drawImage(best, 0, 0, m.width, m.height);
+      const shot = { d: null, pages: [] }; C.shots.push(shot); C.pend++; C.chain = C.chain.then(() => keep(best, two, top, replace, shot)).catch(e => { const q = C.shots.indexOf(shot); if (q >= 0) C.shots.splice(q, 1); toast(e && e.message || 'Cette page n’a pas pu être enregistrée.'); }).finally(() => { C.pend--; draw(); }); C.busy = false;
+    }
+    $('lShoot').onclick = () => snap(); $('lRe').onclick = async () => { $('lRe').hidden = true; await C.chain; const l = C.shots.pop(); if (l) await drop(l); if (l && l.d) { stale(l.d); Store.save(l.d); } draw(); $('lMini').width = 0; say('Page retirée. Je la reprends...'); C.note = Date.now() + 900; eye.ask('forget'); };
+    draw(); say(mode === 'livre' ? 'Cadre le livre ouvert' : 'Cherche la page...');
     (async function loop() {
       while (C.on) {
-        await new Promise(r => setTimeout(r, 140)); if (!C.on || !v.videoWidth || document.hidden) continue; const k = 400 / Math.max(v.videoWidth, v.videoHeight); small.width = v.videoWidth * k; small.height = v.videoHeight * k; const g = small.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0, small.width, small.height); const px = g.getImageData(0, 0, small.width, small.height); const r = await core('detect', px, { fast: true }).catch(() => null); if (!r || !C.on) continue;
-        const sig = []; for (let y = 0; y < 8; y++) for (let x = 0; x < 6; x++) { const o = (((y + .5) * px.height / 8 | 0) * px.width + ((x + .5) * px.width / 6 | 0)) * 4; sig.push(px.data[o + 1]); } C.sig = sig;
-        const R = $('lv').getBoundingClientRect(), z = Math.min(R.width / v.videoWidth, R.height / v.videoHeight), w = v.videoWidth * z, hh = v.videoHeight * z, x0 = (R.width - w) / 2, y0 = (R.height - hh) / 2;
-        if (r.found && r.conf > .72) { path.setAttribute('d', 'M' + r.quad.map(q => (x0 + q[0] * w).toFixed(1) + ' ' + (y0 + q[1] * hh).toFixed(1)).join('L') + 'z'); const mv = C.last ? Math.max(...r.quad.map((q, i) => Math.hypot(q[0] - C.last[i][0], q[1] - C.last[i][1]))) : 1; C.last = r.quad; C.stable = mv < .014 ? C.stable + 1 : 0; const same = C.ref && sig.reduce((a, b, i) => a + Math.abs(b - C.ref[i]), 0) / sig.length < 9; if (C.busy) msg.textContent = 'Photo prise'; else if (Date.now() < C.cool || same) msg.textContent = C.n ? 'Photo prise. Page suivante...' : 'Ne bouge plus...'; else { msg.textContent = C.auto ? 'Ne bouge plus...' : 'Page trouvée'; if (C.auto && C.stable >= 5) { C.stable = 0; snap(); } } }
-        else { path.setAttribute('d', ''); C.last = null; C.stable = 0; if (!C.busy) msg.textContent = 'Cherche la page...'; if (C.n) C.ref = C.ref && null; }
+        await new Promise(r => setTimeout(r, 70)); if (!C.on || !v.videoWidth || document.hidden || C.busy) continue; const k = 520 / Math.max(v.videoWidth, v.videoHeight), book = C.mode === 'livre'; small.width = Math.round(v.videoWidth * k); small.height = Math.round(v.videoHeight * k); const g = small.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0, small.width, small.height);
+        const r = await eye.ask('look', g.getImageData(0, 0, small.width, small.height), { t: performance.now(), sheet: !book, auto: C.auto && C.pend < 3 }); if (!r || !C.on) continue; C.last = r;
+        const R = $('lv').getBoundingClientRect(), z = Math.min(R.width / v.videoWidth, R.height / v.videoHeight), w = v.videoWidth * z, hh = v.videoHeight * z, x0 = (R.width - w) / 2, y0 = (R.height - hh) / 2, green = C.n + C.pend > 0 && (r.state === 'prise' || r.state === 'meme');
+        path.setAttribute('d', r.found && r.conf > .72 ? 'M' + r.quad.map(q => (x0 + q[0] * w).toFixed(1) + ' ' + (y0 + q[1] * hh).toFixed(1)).join('L') + 'z' : ''); path.setAttribute('stroke', green ? '#4CC98A' : '#E32821'); path.setAttribute('fill', green ? 'rgba(76,201,138,.1)' : 'rgba(227,40,33,.12)'); mid.setAttribute('d', isTwo() ? `M${x0 + w / 2} ${y0}v${hh}` : ''); D.classList.toggle('vert', green);
+        if (r.shoot) { snap(r.replace); continue; } if (Date.now() < (C.note || 0)) continue;
+        say(C.pend > 2 ? 'Un instant, j’enregistre...' : { cherche: book ? (C.n ? 'Remets le livre dans le cadre' : 'Cadre le livre ouvert') : 'Cherche la page...', stable: 'Ne bouge plus...', bouge: C.n && book ? 'La page tourne...' : 'Ne bouge plus...', pret: 'Prêt, appuie sur le bouton', prise: book ? 'C’est scanné, tourne la page' : 'C’est scanné, page suivante', meme: book ? 'Déjà scannée, tourne la page' : 'Déjà scannée, page suivante' }[r.state] || '');
       }
     })();
   }
 
   /* ---------- démarrage ---------- */
-  $('findI').append(icon('find')); $('bSelect').append(icon('sel')); $('bSettings').append(icon('gear')); $('bShoot').append(icon('scan')); $('bImport').append(icon('img'), 'Importer'); $('bLive').append(icon('video'), 'En direct'); $('bBack').append(icon('back')); $('bFav').append(icon('star')); $('bMore').append(icon('more')); $('bNext').append(icon('cam'), 'Page suivante');
-  $('bSettings').onclick = settings; $('bSelect').onclick = () => { sel = sel ? null : new Set(); drawHome(); }; $('bShoot').onclick = () => { target = null; shoot(); }; $('bImport').onclick = () => { target = null; $('fImp').click(); }; $('bLive').onclick = () => { target = null; openLive(); };
+  $('findI').append(icon('find')); $('bSelect').append(icon('sel')); $('bSettings').append(icon('gear')); $('bShoot').append(icon('scan')); $('bImport').append(icon('img'), 'Importer'); $('bLive').append(icon('book'), 'Livre'); $('bBack').append(icon('back')); $('bFav').append(icon('star')); $('bMore').append(icon('more')); $('bNext').append(icon('cam'), 'Page suivante');
+  $('bSettings').onclick = settings; $('bSelect').onclick = () => { sel = sel ? null : new Set(); drawHome(); }; $('bShoot').onclick = () => { target = null; shoot(); }; $('bImport').onclick = () => { target = null; $('fImp').click(); }; $('bLive').onclick = () => { target = null; openLive('livre'); };
   $('bBack').onclick = goHome; $('bFav').onclick = () => { doc.fav = !doc.fav; drawFav(); Store.save(doc); }; $('bMore').onclick = () => moreSheet(doc); $('bNext').onclick = () => { target = { d: doc }; shoot(); }; $('bDone').onclick = () => finish(doc);
   $('title').oninput = () => { doc.title = $('title').value; doc.titled = doc.title ? 1 : 0; Store.save(doc); drawFoot(); }; $('title').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { flushEdit(); tab = b.dataset.tab; drawTabs(); drawBody(); }; });
@@ -518,5 +575,5 @@
   const hot = window.claude && window.claude.hot, boot = d => Store.init().then(() => { drawHome(); const o = d && d.doc && Store.docs.get(d.doc); if (o && !doc) openDoc(o); });
   if (hot && hot.snapshot) hot.snapshot(() => { flushEdit(); return { doc: doc && doc.id }; }); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
   if (LOCAL) { $('empty').querySelector('p').textContent = 'Cadrage, lecture du texte et mise en page, directement sur ton appareil. Rien n’est envoyé.'; const ios = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone; if (ios) $('empty').append(h('p', { cls: 'soft' }, 'Pour l’installer : bouton Partager de Safari, puis « Sur l’écran d’accueil ».')); }
-  window.KlapScan = { get doc() { return doc; }, make, finish, addFiles, Store, processed };
+  window.KlapScan = { get doc() { return doc; }, openDoc, schloock, make, finish, addFiles, Store, processed };
 })();

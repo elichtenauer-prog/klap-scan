@@ -421,16 +421,93 @@
     return filter(r, p.filter || 'net', p.lum, p.con);
   }
 
-  const api = { detect, warp, rotate, filter, process, shrink, sharpness, orderQuad, areaOf };
+  /* ---------- livre : page tournée, page stable, déjà vue ou nouvelle ----------
+     look(img, t) est appelé en continu sur une petite image de la caméra (520 px).
+     1. le mouvement est mesuré après avoir annulé le tremblement de la main ;
+     2. quand l'image se calme, elle est comparée à la dernière page prise ;
+     3. nouvelle page : shoot = true, une seule fois. */
+  function gray(img) { const w = img.width, h = img.height, N = w * h, l = new Float32Array(N), L = new Float32Array(N), d = img.data; for (let i = 0; i < N; i++) l[i] = .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2]; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; L[i] = l[i] * .52 + (l[x ? i - 1 : i] + l[x < w - 1 ? i + 1 : i] + l[y ? i - w : i] + l[y < h - 1 ? i + w : i]) * .12; } return { w, h, L }; }
+  function pool(g, k) { const w = (g.w / k) | 0, h = (g.h / k) | 0, L = new Float32Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let s = 0; for (let b = 0; b < k; b++) for (let a = 0; a < k; a++) s += g.L[(y * k + b) * g.w + x * k + a]; L[y * w + x] = s / (k * k); } return { w, h, L }; }
+  const EY = 5, eyeOf = g => { const p = pool(g, EY); p.L = boxBlur(p.L, p.w, p.h, 1); return p; };
+  function align(a, b, R) { // décalage de b par rapport à a, et part de l'image qui a vraiment changé
+    const { w, h } = a; let ma = 0, mb = 0; for (let i = 0; i < a.L.length; i++) { ma += a.L[i]; mb += b.L[i]; } const k = Math.max(.6, Math.min(1.6, ma / Math.max(1, mb))); let best = Infinity, bx = 0, by = 0;
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { let s = 0, n = 0; for (let y = Math.max(0, -dy); y < Math.min(h, h - dy); y += 2) for (let x = Math.max(0, -dx); x < Math.min(w, w - dx); x += 2) { s += Math.min(60, Math.abs(a.L[y * w + x] - k * b.L[(y + dy) * w + x + dx])); n++; } s = s / n + .02 * (Math.abs(dx) + Math.abs(dy)); if (s < best) { best = s; bx = dx; by = dy; } }
+    let c = 0, n = 0; for (let y = Math.max(1, 1 - by); y < Math.min(h, h - by) - 1; y++) for (let x = Math.max(1, 1 - bx); x < Math.min(w, w - bx) - 1; x++) { const v = a.L[y * w + x]; let m = Infinity; for (let e = -1; e <= 1; e++) for (let f = -1; f <= 1; f++) m = Math.min(m, Math.abs(v - k * b.L[(y + by + e) * w + x + bx + f])); if (m > 11) c++; n++; }
+    return { dx: bx, dy: by, part: c / n };
+  }
+  /* texture d'un bloc, sans la trame des lignes : deux pages différentes ont les mêmes lignes, pas les mêmes mots */
+  function block(g, x0, y0, B, out) {
+    const r = new Float32Array(B), c = new Float32Array(B); let m = 0; for (let y = 0; y < B; y++) for (let x = 0; x < B; x++) { const v = g.L[(y0 + y) * g.w + x0 + x]; r[y] += v; c[x] += v; m += v; } m /= B * B;
+    let s = 0; for (let y = 0; y < B; y++) for (let x = 0; x < B; x++) { const v = g.L[(y0 + y) * g.w + x0 + x] - r[y] / B - c[x] / B + m; out[y * B + x] = v; s += v * v; } return s;
+  }
+  const BL = 32;
+  function texture(g, on) { const l = [], o = new Float32Array(BL * BL); for (let y = 8; y + BL < g.h - 8; y += 26) for (let x = 8; x + BL < g.w - 8; x += 26) { if (on && !on(x + BL / 2, y + BL / 2)) continue; const s = block(g, x, y, BL, o); if (s / (BL * BL) > 18) l.push([x, y, s]); } return l; }
+  function alike(a, b, on) { // 0 : autre page, 1 : même page, null : rien à comparer ; on : morceaux à regarder (le papier, pas la table)
+    const T = texture(a, on); if (T.length < 6) return null; const pa = eyeOf(a), pb = eyeOf(b), al = align(pa, pb, 9), gx = al.dx * EY, gy = al.dy * EY, A = new Float32Array(BL * BL), O = new Float32Array(BL * BL), R = 12, sc = [];
+    T.sort((p, q) => q[2] - p[2]); const pick = T.length > 44 ? T.filter((_, i) => i % Math.ceil(T.length / 44) === 0) : T;
+    for (const [x, y] of pick) {
+      const sa = block(a, x, y, BL, A); let top = 0, tx = 0, ty = 0; const tryAt = (dx, dy) => { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X + BL > b.w || Y + BL > b.h) return; const sb = block(b, X, Y, BL, O); if (sb < 1) return; let s = 0; for (let i = 0; i < O.length; i++) s += A[i] * O[i]; s /= Math.sqrt(sa * sb); if (s > top) { top = s; tx = dx; ty = dy; } };
+      for (let dy = -R; dy <= R; dy += 2) for (let dx = -R; dx <= R; dx += 2) tryAt(gx + dx, gy + dy); const cx = tx, cy = ty; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) tryAt(cx + dx, cy + dy); sc.push(top);
+    }
+    return sc.filter(v => v > .5).length / Math.max(1, sc.length); // part des morceaux retrouvés à l'identique
+  }
+  function paper(img, ref) { // papier au centre de l'image : clarté, teinte, surface
+    const { width: w, height: h, data: d } = img, l = [], P = []; for (let y = (h * .2) | 0; y < h * .8; y += 4) for (let x = (w * .2) | 0; x < w * .8; x += 4) { const i = (y * w + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2]; P.push([.299 * r + .587 * g + .114 * b, r - g, g - b]); }
+    if (!ref) { const s = P.slice().sort((a, b) => b[0] - a[0]), q = s.slice((s.length * .1) | 0, (s.length * .5) | 0), m = k => { const z = q.map(v => v[k]).sort((a, b) => a - b); return z[z.length >> 1]; }; ref = { l: m(0), a: m(1), b: m(2) }; }
+    let n = 0; for (const v of P) if (v[0] > ref.l * .62 && Math.abs(v[1] - ref.a) < 20 && Math.abs(v[2] - ref.b) < 24) n++; return Object.assign({}, ref, { part: n / P.length });
+  }
+  const inside = (q, x, y) => { for (let i = 0; i < 4; i++) { const a = q[i], b = q[(i + 1) % 4]; if ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) < 0) return false; } return true; };
+  function watcher() {
+    let ref = null, on = null, pap = null, hist = [], calm = 0, seen = 0, most = 0, last = null, verdict = '', shot = -1e9, again = 0, half = 0;
+    const frame = () => { const g = last.g, q = last.q && last.q.map(z => [z[0] * g.w, z[1] * g.h]), dark = pap.l * .5, B = BL / 2; ref = g; on = (x, y) => { if (q && !inside(q, x, y)) return false; let s = 0; for (let b = -B; b < B; b += 4) for (let a = -B; a < B; a += 4) s += g.L[((y + b) | 0) * g.w + ((x + a) | 0)]; return s / 64 > dark; }; };
+    const keep = () => { pap = paper(last.img); frame(); seen = 1; again = last.t + 800; most = 0; half = 0; verdict = 'prise'; };
+    return {
+      mark(img, t) { // la photo vraiment prise devient la référence
+        if (img) { const q = detect(img, true); last = { g: gray(img), img, t, q: q.found && q.conf > .72 ? q.quad : null }; } if (last) { keep(); shot = last.t; } }, forget() { ref = null; pap = null; seen = 0; calm = 0; half = 0; verdict = ''; },
+      look(img, t, o) {
+        o = o || {}; const g = gray(img), s = eyeOf(g), r = Object.assign({ shoot: false }, detect(img, true)); if (last && (last.g.w !== g.w || last.g.h !== g.h)) { hist = []; calm = 0; ref = null; seen = 0; }
+        last = { g, img, t, q: r.found && r.conf > .72 ? r.quad : null }; const prev = hist[hist.length - 1], old = hist.find(z => t - z.t < 420) || prev; hist.push({ s, t }); while (hist.length > 1 && t - hist[0].t > 900) hist.shift();
+        const say = z => { r.state = z; return r; }; if (!prev) return say('cherche');
+        const m = align(prev.s, s, 3), m2 = old === prev ? m : align(old.s, s, 5); r.move = m.part; r.slow = m2.part; r.jump = Math.hypot(m.dx, m.dy); most = Math.max(most, m.part, m2.part);
+        if (m.part > .05 || m2.part > .09 || r.jump > 3.2) { calm = 0; seen = 0; if (most > .12) verdict = ''; return say(verdict === 'prise' ? 'prise' : 'bouge'); }
+        if (!calm) calm = prev.t; const quiet = t - calm; if (ref && seen && t < again) return say(verdict || 'prise');
+        if (quiet < (ref ? 330 : 800)) return say(verdict === 'prise' ? 'prise' : 'stable'); if (o.sheet && !(r.found && r.conf > .72)) return say('cherche');
+        if (!ref) { const z = paper(img); if (!r.found && (texture(g).length < 8 || z.l < 80 || Math.abs(z.a) > z.l * .2 || Math.abs(z.b) > z.l * .26 || z.part < .35)) return say('cherche'); }
+        else {
+          if (t < again) return say(verdict || 'stable'); again = t + 260; const a = alike(ref, g, on); r.alike = a;
+          if (a === null ? most < .16 : a > .8) { if (a !== null) frame(); seen = 1; again = t + 800; most = 0; half = 0; verdict = verdict || 'meme'; return say(verdict); } if (seen) { seen = 0; calm = t; again = 0; return say('bouge'); } // contrôle régulier : même une page tournée très doucement est vue
+          if (a > .5) { half = half || t; const soon = half - shot < 2600; if (t - half < (soon ? 700 : 1300) || (!soon && a > .68)) return say(verdict || 'bouge'); r.replace = soon; } // photo prise en pleine page tournée : elle est remplacée // page à moitié tournée
+          const z = paper(img), k = z.l / pap.l, p = paper(img, k > .5 && k < 1.7 && Math.abs(z.a - pap.a * k) < 11 && Math.abs(z.b - pap.b * k) < 13 ? { l: z.l, a: z.a, b: z.b } : pap); r.paper = p.part / Math.max(.05, pap.part); if (r.paper < .72 || (!r.found && texture(g).length < 6)) { again = t + 600; return say('cherche'); } // main devant, table, plafond
+        }
+        if (!o.auto) return say('pret'); keep(); shot = t; r.state = 'prise'; r.shoot = true; return r;
+      }
+    };
+  }
+  /* livre ouvert : retrouve le pli et renvoie les deux pages */
+  function spread(img) {
+    const d = detect(img), W = img.width, H = img.height, px = d.quad.map(q => [q[0] * W, q[1] * H]), wide = (Math.hypot(px[1][0] - px[0][0], px[1][1] - px[0][1]) + Math.hypot(px[2][0] - px[3][0], px[2][1] - px[3][1])) / (Math.hypot(px[3][0] - px[0][0], px[3][1] - px[0][1]) + Math.hypot(px[2][0] - px[1][0], px[2][1] - px[1][1]));
+    const ok = d.found && wide > 1.12 && areaOf(px) > W * H * .28, quad = ok ? d.quad : [[0, 0], [1, 0], [1, 1], [0, 1]], p = quad.map(q => [q[0] * W, q[1] * H]), w = 480, h = Math.max(120, Math.round(w / Math.max(1.1, Math.min(2.2, ok ? wide : W / H)))), M = homography(p, [[0, 0], [w, 0], [w, h], [0, h]]);
+    const at = (x, y) => { const z = M[6] * x + M[7] * y + 1; return [(M[0] * x + M[1] * y + M[2]) / z, (M[3] * x + M[4] * y + M[5]) / z]; }, L = new Float32Array(w * h), sm = shrink(img, 1000), k = sm.width / W;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const q = at(x + .5, y + .5), X = Math.max(0, Math.min(sm.width - 1, (q[0] * k) | 0)), Y = Math.max(0, Math.min(sm.height - 1, (q[1] * k) | 0)), i = (Y * sm.width + X) * 4; L[y * w + x] = .299 * sm.data[i] + .587 * sm.data[i + 1] + .114 * sm.data[i + 2]; }
+    const ink = new Float32Array(w), lum = new Float32Array(w), y0 = (h * .1) | 0, y1 = (h * .9) | 0; for (let x = 2; x < w - 2; x++) { let e = 0, s = 0; for (let y = y0 + 1; y < y1 - 1; y++) { const i = y * w + x; e += Math.abs(L[i - w] - 2 * L[i] + L[i + w]); s += L[i]; } ink[x] = e / (y1 - y0); lum[x] = s / (y1 - y0); }
+    const mean = (a, x, r) => { let s = 0, n = 0; for (let i = Math.max(2, x - r); i <= Math.min(w - 3, x + r); i++) { s += a[i]; n++; } return s / n; }, all = []; for (let x = 20; x < w - 20; x++) all.push(mean(ink, x, 2)); all.sort((a, b) => a - b); const mid = all[(all.length * .6) | 0]; let best = -1, g = w / 2;
+    for (let x = Math.round(w * .36); x <= w * .64; x++) { const quiet = 1 - Math.min(1, mean(ink, x, 5) / Math.max(1, mid)), dip = Math.max(0, Math.min(1, ((mean(lum, x - 16, 3) + mean(lum, x + 16, 3)) / 2 - mean(lum, x, 1)) / 22)), s = quiet + dip * 1.1 - Math.abs(x / w - .5) * 1.6; if (s > best) { best = s; g = x; } }
+    const a = at(g, 0), b = at(g, h), n = q => [Math.max(0, Math.min(1, q[0] / W)), Math.max(0, Math.min(1, q[1] / H))]; return { left: [quad[0], n(a), n(b), quad[3]], right: [n(a), quad[1], quad[2], n(b)], found: ok, conf: d.conf, g: g / w, sharp: sharpness(img) };
+  }
+
+  const api = { detect, warp, rotate, filter, process, shrink, sharpness, orderQuad, areaOf, watcher, spread, alike, gray, texture };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.ScanCore = api;
 
   if (typeof WorkerGlobalScope !== 'undefined' && root instanceof WorkerGlobalScope) {
     root.onmessage = e => {
-      const { id, op, img, arg } = e.data;
+      const { id, op, arg } = e.data, img = e.data.img || { width: 1, height: 1, buf: new ArrayBuffer(4) };
       try {
         let r; const im = { width: img.width, height: img.height, data: new Uint8ClampedArray(img.buf) };
-        if (op === 'detect') { r = detect(im, arg && arg.fast); if (!(arg && arg.fast)) r.sharp = sharpness(im); root.postMessage({ id, r }); }
+        if (op === 'look') { r = (root.eye = root.eye || watcher()).look(im, arg.t, arg); root.postMessage({ id, r }); }
+        else if (op === 'mark' || op === 'forget') { if (root.eye) root.eye[op](e.data.img && im, arg && arg.t); root.postMessage({ id, r: true }); }
+        else if (op === 'spread') root.postMessage({ id, r: spread(im) });
+        else if (op === 'detect') { r = detect(im, arg && arg.fast); if (!(arg && arg.fast)) r.sharp = sharpness(im); root.postMessage({ id, r }); }
         else { r = process(im, arg); root.postMessage({ id, r: { width: r.width, height: r.height, buf: r.data.buffer } }, [r.data.buffer]); }
       } catch (err) { root.postMessage({ id, err: String(err && err.message || err) }); }
     };

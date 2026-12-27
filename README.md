@@ -6,6 +6,7 @@ La photo d'une page devient un document Word.
 
 ## Ce qu'elle fait
 
+- Mode Livre : l'appli voit toute seule la page se tourner, scanne, fait un petit son, et on passe à la suivante. Une page ou les deux pages du livre ouvert, jusqu'à 600 pages par document
 - Photo ou import de photos et PDF, plusieurs pages par document
 - Cadrage et redressement automatiques, rendu net, signature au doigt
 - Lecture du texte sur l'appareil (français, allemand, anglais, italien, espagnol, portugais), mots douteux surlignés
@@ -18,6 +19,14 @@ Les photos et les textes restent sur l'appareil. Le moteur de lecture est télé
 
 - iPhone : ouvrir le lien dans Safari, bouton Partager, puis « Sur l'écran d'accueil »
 - Android : ouvrir le lien dans Chrome, menu, puis « Installer l'application »
+
+## Scanner un livre
+
+1. Bouton « Livre », puis cadrer le livre ouvert. Téléphone à l'horizontale : les deux pages d'un coup. À la verticale : une page.
+2. Attendre le son et le cadre vert, tourner la page, et ainsi de suite.
+3. « Refaire » reprend la dernière page, « Terminé » lance la lecture du texte.
+
+Le mieux : téléphone posé sur un support, bonne lumière, livre bien à plat.
 
 ## Bon à savoir
 

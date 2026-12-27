@@ -1,5 +1,5 @@
 /* Klap Scan - fonctionne sans connexion après la première utilisation. Changer V à chaque mise en ligne. */
-const V = 'klap-scan-1.3.0', OWN = ['./', 'index.html', 'scan-core.js', 'doc-text.js', 'doc-export.js', 'cloud.js', 'local.js', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
+const V = 'klap-scan-1.4.0', OWN = ['./', 'index.html', 'scan-core.js', 'doc-text.js', 'doc-export.js', 'cloud.js', 'local.js', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(OWN))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('klap-scan-') && k !== V && k !== 'klap-scan-libs').map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

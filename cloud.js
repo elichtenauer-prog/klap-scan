@@ -73,18 +73,19 @@
     },
     async saveSettings() { this.setBusy = true; const b = Object.assign({}, this.settings, { id: 'reglages' }); try { if (this.mode === 'cloud') await this.col.doc('reglages').set(b); else await tx('docs', 'readwrite', s => s.put(b, 'reglages')); } catch (e) { this.onproblem(e.code); } this.setBusy = false; },
     async putBlob(page, blob) {
-      this.blobs.set(page.id, blob); await tx('blobs', 'readwrite', s => s.put(blob, page.id));
+      this.blobs.set(page.id, blob); const kept = await tx('blobs', 'readwrite', s => s.put(blob, page.id)); if (kept) { this.safe.add(page.id); this.trim(); }
       if (this.mode === 'cloud' && this.assets) {
         for (let k = 0; k < 2; k++) try { const r = await this.assets.upload(blob, { type: 'image/jpeg' }); page.asset = r.id; await tx('blobs', 'readwrite', s => s.delete(page.id)); return true; } catch (e) { if (e.code !== 'store_unavailable') { if (e.code === 'quota_or_state') this.onproblem('quota'); break; } await new Promise(r => setTimeout(r, 1200)); }
       }
-      return this.mode !== 'cloud';
+      return this.mode !== 'cloud' && !!kept;
     },
+    safe: new Set(), trim() { if (this.blobs.size > 16) for (const k of [...this.blobs.keys()]) { if (this.blobs.size <= 16) break; if (this.safe.has(k)) this.blobs.delete(k); } }, // gros livres : seules les photos déjà enregistrées quittent la mémoire
     async getBlob(page) {
       let b = this.blobs.get(page.id); if (b) return b;
       if (page.asset) try { const r = await fetch('/_blob/' + page.asset); if (r.ok) b = await r.blob(); } catch (e) {}
       if (!b) b = await tx('blobs', 'readonly', s => s.get(page.id));
       if (!b) throw Object.assign(new Error('Photo introuvable sur cet appareil.'), { code: 'photo' });
-      this.blobs.set(page.id, b); if (this.blobs.size > 24) this.blobs.delete(this.blobs.keys().next().value); return b;
+      this.blobs.set(page.id, b); this.safe.add(page.id); this.trim(); return b;
     },
     async dropPage(p) { this.blobs.delete(p.id); await tx('blobs', 'readwrite', s => s.delete(p.id)); if (p.asset && this.assets) { let used = false; for (const d of this.docs.values()) for (const q of d.pages) if (q !== p && q.asset === p.asset) used = true; if (!used) await this.assets.delete(p.asset).catch(() => {}); } },
     async destroy(doc) { this.docs.delete(doc.id); clearTimeout(this.timers[doc.id]); clearTimeout(this.timers[doc.id]); this.dirty.delete(doc.id); await tx('docs', 'readwrite', s => s.delete(doc.id)); if (this.mode === 'cloud') await this.col.doc(doc.id).delete().catch(e => this.onproblem(e.code)); for (const p of doc.pages) await this.dropPage(p); },
